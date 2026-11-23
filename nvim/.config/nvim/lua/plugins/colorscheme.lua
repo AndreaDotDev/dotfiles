@@ -1,3 +1,10 @@
+-- Marduk (alt) greyscale + the two lazygit accents (see lazygit/config.yml):
+--   ember  #e78a43  Bathory accent    → errors, removals, literal values
+--   green  #ddeecc  Gorgoroth accent  → strings, additions
+-- The base stays monochrome; accents only land on small, recurring tokens.
+local ember = "#e78a43"
+local green = "#ddeecc"
+
 return {
 	"metalelf0/black-metal-theme-neovim",
 	lazy = false,
@@ -15,19 +22,34 @@ return {
 			},
 			colors = {
 				dark = {
-					type = "#8f9a95", -- was #626b67
-					func = "#c8c8c8", -- was #888888
-					keyword = "#b4b4b4", -- was #999999
-					constant = "#cccccc", -- was #aaaaaa
-					number = "#cccccc", -- was #aaaaaa
-					property = "#dcdcdc", -- was #c1c1c1
-					string = "#c2c7c4", -- was #a5aaa7
-					operator = "#b3b1ba", -- was #9b99a3
+					type = "#8f9a95",
+					func = "#c8c8c8",
+					keyword = "#b4b4b4",
+					constant = "#cccccc",
+					property = "#dcdcdc",
+					operator = "#b3b1ba",
+
+					-- accents
+					string = green,
+					number = ember,
+					diag_red = ember,
+					diag_green = green,
 				},
 			},
 			highlights = {
 				["@lsp.type.readonly"] = { fmt = "none" },
 				["@lsp.mod.readonly"] = { fmt = "none" },
+
+				-- nil / None / null / undefined match true/false
+				["@constant.builtin"] = { fg = "$number" },
+
+				-- diff backgrounds match lazygit's delta (plus/minus styles)
+				DiffAdd = { bg = "#1c2416" },
+				DiffDelete = { fg = ember, bg = "#2e170f" },
+				DiffChange = { bg = "#161a20" },
+				DiffText = { fg = "$fg", bg = "#213035" },
+
+				DiagnosticDeprecated = { sp = ember, fmt = "strikethrough" },
 			},
 		})
 		require("black-metal").load()
