@@ -1,0 +1,5 @@
+# Firmware build output
+*.hex
+*.bin
+*.uf2
+.build/
