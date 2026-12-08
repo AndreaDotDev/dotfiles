@@ -153,5 +153,8 @@ fftmp() { open -na Firefox --args --profile "$(mktemp -d)"; }
 # Claude Code with GLM settings
 alias glm='claude --settings ~/.claude/glm.json'
 
+# Lily58 QMK keymap folder
+alias lily='cd ~/dotfiles/lily58/keyboards/lily58/rev1/keymaps/mine'
+
 # ── Prompt ──────────────────────────────────────────────────────────────
 eval "$(starship init zsh)"
