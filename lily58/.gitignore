@@ -3,3 +3,7 @@
 *.bin
 *.uf2
 .build/
+
+# clangd (editor tooling, machine-specific paths)
+compile_commands.json
+.cache/
