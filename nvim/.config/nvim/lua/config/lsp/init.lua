@@ -7,6 +7,7 @@ require("config.lsp.servers.json_ls")
 require("config.lsp.servers.eslint_ls")
 require("config.lsp.servers.basedpyright")
 require("config.lsp.servers.ruff")
+require("config.lsp.servers.clangd")
 
 -- Enable all servers
 vim.lsp.enable({
@@ -18,6 +19,7 @@ vim.lsp.enable({
 	"eslint_ls",
 	"basedpyright",
 	"ruff",
+	"clangd",
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {

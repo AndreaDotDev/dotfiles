@@ -12,6 +12,12 @@ local parsers = {
 	"html",
 	"json",
 	"prisma",
+	-- c
+	"c",
+	"cpp",
+	"make",
+	"cmake",
+	"doxygen",
 	-- Python
 	"python",
 	"toml",

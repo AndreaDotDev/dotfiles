@@ -26,6 +26,8 @@ return {
 			jsonc = { "prettierd" },
 			markdown = { "prettierd" },
 			python = { "ruff_organize_imports", "ruff_format" },
+			c = { "clang-format" },
+			cpp = { "clang-format" },
 		},
 
 		-- format automatico al salvataggio
